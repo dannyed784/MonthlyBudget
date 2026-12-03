@@ -1,13 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
 
-  <ItemGroup>
-    <ProjectReference Include="..\MonthlyBudget.Application\MonthlyBudget.Application.csproj" />
-  </ItemGroup>
+		<DefaultItemExcludes>$(DefaultItemExcludes);MonthlyBudget.Application/**;MonthlyBudget.Domain/**;MonthlyBudget.Infrastructure/**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="MonthlyBudget.Application\MonthlyBudget.Application.csproj" />
+	</ItemGroup>
 
 </Project>
