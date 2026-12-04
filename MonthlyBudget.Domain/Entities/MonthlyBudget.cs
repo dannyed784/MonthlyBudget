@@ -9,6 +9,7 @@ namespace MonthlyBudget.Domain.Entities
     {
         public int Id { get; set; }
         public Month Month { get; set; }
+        public int Year { get; set; }
         //new ensures that every newly created monthly budget starts with and empty collection instead
         // of null
         public List<Expense> Expenses { get; set; } = new List<Expense>();
