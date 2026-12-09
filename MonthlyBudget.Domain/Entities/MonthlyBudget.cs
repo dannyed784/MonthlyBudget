@@ -14,6 +14,10 @@ namespace MonthlyBudget.Domain.Entities
         // of null
         public List<Expense> Expenses { get; set; } = new List<Expense>();
         public List<Income> Incomes { get; set; } = new List<Income>();
+
+        public decimal GetTotalIncome() {
+            return Incomes.Sum(income => income.Amount);
+        }
     
         
     }
