@@ -24,6 +24,11 @@ namespace MonthlyBudget.Domain.Entities
         {
             return Expenses.Sum(expense => expense.Amount);
         }
+
+        public decimal GetBalance()
+        {
+            return GetTotalIncome() - GetTotalExpenses();
+        }
     
         
     }
