@@ -7,6 +7,7 @@ namespace MonthlyBudget.Domain.Entities
 {
     public class MonthlyBudget
     {
+        private decimal _savingsPercentage;
         public int Id { get; set; }
         public Month Month { get; set; }
         public int Year { get; set; }
@@ -22,7 +23,7 @@ namespace MonthlyBudget.Domain.Entities
                 if (value < 0 || value > 100)
                 {
                     throw new ArgumentOutOfRangeException(
-                        nameof(SavingsPercentage), "Savings percentage must be between 0 and 100.")                       )
+                        nameof(SavingsPercentage), "Savings percentage must be between 0 and 100.");                      
                 }
                 _savingsPercentage = value;
             }
