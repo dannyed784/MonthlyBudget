@@ -10,7 +10,23 @@ namespace MonthlyBudget.Domain.Entities
         public int Id { get; set; }
         public Month Month { get; set; }
         public int Year { get; set; }
-        public decimal SavingsPercentage { get; set; }
+        public decimal SavingsPercentage
+        {
+
+            get
+            {
+                return _savingsPercentage;
+            }
+            set
+            {
+                if (value < 0 || value > 100)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(SavingsPercentage), "Savings percentage must be between 0 and 100.")                       )
+                }
+                _savingsPercentage = value;
+            }
+        }
         //new ensures that every newly created monthly budget starts with and empty collection instead
         // of null
         public List<Expense> Expenses { get; set; } = new List<Expense>();
