@@ -47,6 +47,11 @@ namespace MonthlyBudget.Domain.Entities
         {
             return GetTotalIncome() - GetTotalExpenses();
         }
+
+        public decimal GetSavingsAmount()
+        {
+            return GetTotalIncome() * (SavingsPercentage / 100m);
+        }
     
         
     }
