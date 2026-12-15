@@ -11,6 +11,7 @@ namespace MonthlyBudget.Domain.Entities
         public decimal Amount { get; set; }
         public int MonthlyBudgetId { get; set; }
         public DateOnly ExpenseDate { get; set; }
+        public int ExpenseCategoryId { get; set; }
 
     }
 }
