@@ -12,6 +12,7 @@ namespace MonthlyBudget.Domain.Entities
         public int MonthlyBudgetId { get; set; }
         public DateOnly ExpenseDate { get; set; }
         public int ExpenseCategoryId { get; set; }
+        public ExpenseCategory ExpenseCategory { get; set; } = null!;
 
     }
 }
