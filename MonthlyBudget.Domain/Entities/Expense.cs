@@ -6,8 +6,26 @@ namespace MonthlyBudget.Domain.Entities
 {
     public class Expense
     {
+        private string _name = string.Empty;
         public int Id { get; set; }
-        public string Name { get; set; } = string.Empty;
+        public string Name 
+        {
+            get
+            {
+                return _name;
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException(
+                            "Expense name cannot be empty",
+                            nameof(Name)
+                        );
+                }
+                _name = value;
+            }
+        }
         public decimal Amount { get; set; }
         public int MonthlyBudgetId { get; set; }
         public DateOnly ExpenseDate { get; set; }
