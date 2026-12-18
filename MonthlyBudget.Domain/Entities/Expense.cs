@@ -7,6 +7,7 @@ namespace MonthlyBudget.Domain.Entities
     public class Expense
     {
         private string _name = string.Empty;
+        private decimal _amount { get; set; }
         public int Id { get; set; }
         public string Name 
         {
@@ -26,7 +27,22 @@ namespace MonthlyBudget.Domain.Entities
                 _name = value;
             }
         }
-        public decimal Amount { get; set; }
+        public decimal Amount 
+        {
+            get
+            {
+                return _amount;
+            }
+            set
+            {
+                if(value <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(Amount), "Expense amount must be grater than zero.");
+                }
+                _amount = value;
+            }
+        }
         public int MonthlyBudgetId { get; set; }
         public DateOnly ExpenseDate { get; set; }
         public int ExpenseCategoryId { get; set; }
