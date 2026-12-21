@@ -9,6 +9,7 @@ namespace MonthlyBudget.Domain.Entities
         private string _name = string.Empty;
         private DateOnly _expenseDate;
         private decimal _amount { get; set; }
+
         public int Id { get; set; }
         public string Name 
         {
@@ -44,7 +45,6 @@ namespace MonthlyBudget.Domain.Entities
                 _amount = value;
             }
         }
-        public int MonthlyBudgetId { get; set; }
         public DateOnly ExpenseDate 
         {
             get
@@ -62,9 +62,17 @@ namespace MonthlyBudget.Domain.Entities
                 _expenseDate = value;
             }           
         }
+        public int MonthlyBudgetId { get; set; }
         public int ExpenseCategoryId { get; set; }
         public ExpenseCategory ExpenseCategory { get; set; } = null!;
         public MonthlyBudget MonthlyBudget { get; set; } = null!;
+
+        public Expense(string name, decimal amount, DateOnly expenseDate)
+        {
+            Name = name;
+            Amount = amount;
+            ExpenseDate = expenseDate;
+        }
 
     }
 }
