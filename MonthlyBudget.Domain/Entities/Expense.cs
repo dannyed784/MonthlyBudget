@@ -9,6 +9,7 @@ namespace MonthlyBudget.Domain.Entities
         private string _name = string.Empty;
         private DateOnly _expenseDate;
         private decimal _amount { get; set; }
+        private int _expenseCategoryId;
 
         public int Id { get; set; }
         public string Name 
@@ -63,7 +64,22 @@ namespace MonthlyBudget.Domain.Entities
             }           
         }
         public int MonthlyBudgetId { get; set; }
-        public int ExpenseCategoryId { get; set; }
+        public int ExpenseCategoryId 
+        {
+            get
+            {
+                return _expenseCategoryId;
+            }
+            set
+            {
+                if(value <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(ExpenseCategoryId), "Expense category ID must be greater than zero");
+                }
+                _expenseCategoryId = value;
+            }
+        }
         public ExpenseCategory ExpenseCategory { get; set; } = null!;
         public MonthlyBudget MonthlyBudget { get; set; } = null!;
 
