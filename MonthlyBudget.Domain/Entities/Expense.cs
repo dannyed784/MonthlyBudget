@@ -7,6 +7,7 @@ namespace MonthlyBudget.Domain.Entities
     public class Expense
     {
         private string _name = string.Empty;
+        private DateOnly _expenseDate;
         private decimal _amount { get; set; }
         public int Id { get; set; }
         public string Name 
@@ -44,7 +45,23 @@ namespace MonthlyBudget.Domain.Entities
             }
         }
         public int MonthlyBudgetId { get; set; }
-        public DateOnly ExpenseDate { get; set; }
+        public DateOnly ExpenseDate 
+        {
+            get
+            {
+                return _expenseDate;
+            }
+            set
+            {
+                if(value == default)
+                {
+                    throw new ArgumentException(
+                        "Expense date must be provided.",
+                        nameof(ExpenseDate));
+                }
+                _expenseDate = value;
+            }           
+        }
         public int ExpenseCategoryId { get; set; }
         public ExpenseCategory ExpenseCategory { get; set; } = null!;
         public MonthlyBudget MonthlyBudget { get; set; } = null!;
