@@ -83,11 +83,12 @@ namespace MonthlyBudget.Domain.Entities
         public ExpenseCategory ExpenseCategory { get; set; } = null!;
         public MonthlyBudget MonthlyBudget { get; set; } = null!;
 
-        public Expense(string name, decimal amount, DateOnly expenseDate)
+        public Expense(string name, decimal amount, DateOnly expenseDate, int expenseCategoryId)
         {
             Name = name;
             Amount = amount;
             ExpenseDate = expenseDate;
+            ExpenseCategoryId = expenseCategoryId;
         }
 
     }
