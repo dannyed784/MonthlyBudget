@@ -1,6 +1,7 @@
 <Solution>
+  <Project Path="../MonthlyBudget.Domain.Tests/MonthlyBudget.Domain.Tests.csproj" Id="dde79f14-2e5b-4aae-9301-3dd5d3157352" />
   <Project Path="MonthlyBudget.Application/MonthlyBudget.Application.csproj" />
+  <Project Path="MonthlyBudget.csproj" />
   <Project Path="MonthlyBudget.Domain/MonthlyBudget.Domain.csproj" />
   <Project Path="MonthlyBudget.Infrastructure/MonthlyBudget.Infrastructure.csproj" />
-  <Project Path="MonthlyBudget.csproj" />
 </Solution>
